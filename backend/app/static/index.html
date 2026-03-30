@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="theme-color" content="#182442" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SmartAttendance" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.svg" />
+  <title>Scholar Metric | Smart Attendance Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary-fixed-dim": "#bac6ec",
+            "on-tertiary-container": "#ff7c89",
+            "inverse-surface": "#23304e",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#3a4666",
+            "secondary-fixed-dim": "#4edea3",
+            "on-background": "#0d1a38",
+            "secondary": "#006c49",
+            "error": "#ba1a1a",
+            "surface-tint": "#525e7f",
+            "on-primary-container": "#98a4c9",
+            "tertiary-fixed-dim": "#ffb2b7",
+            "surface-dim": "#ced9ff",
+            "primary-fixed": "#dae2ff",
+            "surface-container": "#eaedff",
+            "background": "#faf8ff",
+            "on-tertiary-fixed": "#40000d",
+            "on-surface": "#0d1a38",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f3ff",
+            "surface-container-highest": "#dae2ff",
+            "on-surface-variant": "#45464e",
+            "primary-container": "#2e3a59",
+            "outline-variant": "#c6c6ce",
+            "on-secondary-fixed-variant": "#005236",
+            "on-primary-fixed": "#0d1a38",
+            "surface": "#faf8ff",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "outline": "#75777e",
+            "surface-variant": "#dae2ff",
+            "secondary-fixed": "#6ffbbe",
+            "primary": "#182442",
+            "tertiary": "#520014",
+            "inverse-primary": "#bac6ec",
+            "surface-container-high": "#e2e7ff",
+            "secondary-container": "#6cf8bb",
+            "tertiary-container": "#7b0022",
+            "on-secondary-fixed": "#002113",
+            "tertiary-fixed": "#ffdadb",
+            "surface-bright": "#faf8ff",
+            "inverse-on-surface": "#eef0ff",
+            "on-secondary-container": "#00714d",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#92002a"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"}
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .display-num { font-family: 'Manrope', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #ced9ff; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+  <header class="bg-[#faf8ff] top-0 z-50 sticky">
+    <div class="flex justify-between items-center w-full px-4 md:px-6 py-4 mx-auto max-w-[1366px]">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+          <img alt="User Profile" data-alt="professional portrait of a university professor in a bright office setting with books in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUS44SoaXtxK1glnGGSZGM4WwiPalnlQYBusnoIQlkEBrKiXNgVlCrC581VG-zqv2rRcj-0Cx8-msIHD37JaY09LdXyak7QofOuYZPMQVowDAy7pe0vi00g_ycs2vBShO9OaQlRjvf3jR8Y5ejEspuLAYrXc4JzV_gXUfIX0F4huPiYu0RzYwXct28T93r1udcTTk60iFKXmLkw7Nlwi847QJsxNDI3iwTdNKIYhCIFVX-eVo7dgjAeiSYOtrQ2UGGpgkIRxNr4lQ"/>
+        </div>
+        <span class="text-[#2E3A59] font-bold tracking-tighter text-xl">Scholar Metric</span>
+      </div>
+      <nav class="hidden md:flex gap-8 items-center">
+        <a class="text-[#182442] font-bold font-manrope text-lg tracking-tight transition-all" href="#dashboard-section">Dashboard</a>
+        <a class="text-[#2E3A59]/60 font-manrope text-lg tracking-tight hover:bg-[#f2f3ff] transition-colors px-3 py-1 rounded" href="#enrollment-section">Enrollment</a>
+        <a class="text-[#2E3A59]/60 font-manrope text-lg tracking-tight hover:bg-[#f2f3ff] transition-colors px-3 py-1 rounded" href="#research-doc-section">Research</a>
+        <a class="text-[#2E3A59]/60 font-manrope text-lg tracking-tight hover:bg-[#f2f3ff] transition-colors px-3 py-1 rounded" href="#history-section">History</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="installAppBtn" class="hidden px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Install App</button>
+        <button class="material-symbols-outlined text-[#2E3A59] p-2 hover:bg-[#f2f3ff] rounded-full transition-all">monitoring</button>
+      </div>
+    </div>
+    <div class="bg-[#ced9ff] h-[1px] w-full"></div>
+  </header>
+
+  <main class="max-w-[1366px] mx-auto px-4 md:px-8 py-8 md:py-12">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 md:gap-12">
+      <section class="xl:col-span-8 flex flex-col gap-10 md:gap-12">
+        <div id="dashboard-section" class="flex flex-col gap-2 scroll-mt-24">
+          <span class="text-label font-semibold text-primary uppercase tracking-[0.2em] text-xs">Academic Precision Framework v2.4</span>
+          <h1 class="text-4xl md:text-5xl font-bold text-on-surface tracking-tight leading-tight">Attendance Analysis <br/><span class="text-primary/40">Terminal</span></h1>
+          <p class="text-on-surface-variant max-w-xl text-base md:text-lg mt-2 md:mt-4 leading-relaxed">High-fidelity biometrics processing for scholarly records. Process whole-class photos and generate confidence-aware attendance in one run.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+            <div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/20">
+              <p class="text-[10px] uppercase tracking-wider text-outline">Students</p>
+              <p id="studentCount" class="display-num text-xl font-extrabold text-primary">0</p>
+            </div>
+            <div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/20">
+              <p class="text-[10px] uppercase tracking-wider text-outline">Sessions</p>
+              <p id="sessionCount" class="display-num text-xl font-extrabold text-primary">0</p>
+            </div>
+            <div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/20">
+              <p class="text-[10px] uppercase tracking-wider text-outline">Trials</p>
+              <p id="trialCount" class="display-num text-xl font-extrabold text-primary">120</p>
+            </div>
+            <div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/20">
+              <p class="text-[10px] uppercase tracking-wider text-outline">Mode</p>
+              <p id="modeTag" class="display-num text-xl font-extrabold text-primary">MC</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low rounded-xl p-6 md:p-8 flex flex-col gap-6 relative overflow-hidden group border border-outline-variant/20 shadow-sm">
+          <div class="flex justify-between items-start gap-4">
+            <div class="flex flex-col">
+              <h2 class="text-2xl font-semibold text-primary tracking-tight">Class Processing Hub</h2>
+              <p class="text-sm text-outline">Run attendance from one complete class photo with stochastic confidence scoring.</p>
+            </div>
+            <div class="flex gap-2">
+              <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-lg text-xs font-semibold">READY</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <form id="attendanceForm" class="flex flex-col gap-4">
+                <label class="text-xs font-bold text-outline uppercase tracking-widest">Session Label (Optional)</label>
+                <input class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded p-3 text-sm focus:ring-2 focus:ring-primary/20" name="label" placeholder="CSE Morning Lab" type="text"/>
+                <label class="text-xs font-bold text-outline uppercase tracking-widest">Class Photo</label>
+                <input id="attendanceFileInput" class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded p-3 text-sm" name="class_photo" type="file" accept="image/*"/>
+
+                <div class="rounded-lg border border-outline-variant/20 bg-white/70 p-3">
+                  <p class="text-[10px] font-bold text-outline uppercase tracking-widest mb-2">Live Camera (Class Capture)</p>
+                  <div class="flex flex-wrap gap-2">
+                    <button id="startAttendanceCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Start Camera</button>
+                    <button id="toggleAttendanceCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Switch Front/Back</button>
+                    <button id="captureAttendancePhoto" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Capture Frame</button>
+                    <button id="stopAttendanceCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Stop</button>
+                  </div>
+                  <div class="relative mt-3">
+                    <video id="attendanceVideo" class="w-full rounded-lg border border-outline-variant/20 bg-slate-900/95 hidden" autoplay playsinline muted></video>
+                    <canvas id="attendanceOverlay" class="absolute inset-0 w-full h-full rounded-lg hidden pointer-events-none"></canvas>
+                  </div>
+                  <img id="attendanceSnapshot" alt="Captured class photo" class="mt-3 w-full rounded-lg border border-outline-variant/20 hidden" />
+                  <p id="attendanceCameraMsg" class="text-[11px] text-on-surface-variant mt-2">Tip: use either file upload or camera capture.</p>
+                </div>
+
+                <button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-lg font-bold text-sm tracking-wide shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2" type="submit">
+                  <span class="material-symbols-outlined text-sm">rocket_launch</span>
+                  PROCESS CLASS SESSION
+                </button>
+              </form>
+              <p id="attendanceMsg" class="text-xs min-h-[1rem] text-on-surface-variant"></p>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between py-1 gap-4">
+              <div class="bg-primary/5 rounded-lg p-4">
+                <h4 class="text-[10px] font-bold text-primary uppercase tracking-widest mb-3">Session Diagnostics</h4>
+                <div id="sessionMeta" class="text-xs text-on-surface-variant leading-relaxed">No sessions yet.</div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="refreshSessions" class="flex-1 py-2.5 bg-surface-container-highest text-primary font-bold text-xs rounded hover:bg-primary hover:text-white transition-all" type="button">Reload</button>
+                <a id="exportCsvBtn" class="flex-1 py-2.5 text-center bg-surface-container-highest text-primary font-bold text-xs rounded opacity-50 pointer-events-none hover:bg-primary hover:text-white transition-all" href="#" aria-disabled="true">Export CSV</a>
+              </div>
+
+              <div class="rounded-lg border border-outline-variant/20 bg-white/80 p-3">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="text-[10px] font-bold text-outline uppercase tracking-widest">Offline Queue</p>
+                  <span id="queueCountBadge" class="px-2 py-1 rounded text-[10px] font-bold bg-surface-container-highest text-primary">0 queued</span>
+                </div>
+                <button id="replayQueueBtn" class="mt-2 w-full py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Replay Queued Attendance</button>
+                <p id="queueMsg" class="text-[11px] text-on-surface-variant mt-2">Queue is used automatically when offline.</p>
+              </div>
+
+              <div id="resultSummary" class="grid grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <div class="flex justify-between items-end gap-4 flex-wrap">
+            <div class="flex flex-col gap-3">
+              <h2 class="text-2xl font-semibold text-primary">Ledger Entries</h2>
+              <p class="text-xs text-outline uppercase tracking-wider">Present | Absent | Unknown with confidence and bounding boxes</p>
+            </div>
+            <div class="flex gap-2 items-center flex-wrap w-full lg:w-auto">
+              <div class="flex bg-surface-container-low p-1 rounded-lg border border-outline-variant/10 w-full sm:w-auto overflow-x-auto">
+                <button data-status-filter="all" class="status-filter-btn px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest bg-primary text-on-primary rounded shadow-sm" type="button">All</button>
+                <button data-status-filter="present" class="status-filter-btn px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" type="button">Present</button>
+                <button data-status-filter="absent" class="status-filter-btn px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" type="button">Absent</button>
+                <button data-status-filter="unknown" class="status-filter-btn px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-outline hover:text-primary transition-colors" type="button">Unknown</button>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <input id="resultSearch" class="bg-surface-container-lowest border-0 border-b-2 border-transparent focus:border-primary focus:ring-0 text-sm px-4 py-2 w-full transition-all outline-none" placeholder="Search records..." type="text"/>
+                <span class="material-symbols-outlined absolute right-2 top-2 text-outline text-sm">search</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden md:block overflow-x-auto">
+            <table id="resultTable" class="w-full border-separate border-spacing-y-2 min-w-[720px]">
+              <thead>
+                <tr class="text-left">
+                  <th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-widest">Status</th>
+                  <th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-widest">Student Identity</th>
+                  <th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-widest">Roll Number</th>
+                  <th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-widest">Confidence</th>
+                  <th class="px-6 py-3 text-[10px] font-bold text-outline uppercase tracking-widest">Bounding Box</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <section id="research-doc-section" class="bg-surface-container-low rounded-xl p-6 md:p-8 border border-outline-variant/20 shadow-sm scroll-mt-24">
+          <h2 class="text-2xl font-semibold text-primary tracking-tight">RP Documentation Section</h2>
+          <p class="text-sm text-outline mt-1">Crystal-clear explanation of where Random Process (RP) is applied in the attendance pipeline.</p>
+
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div class="bg-white rounded-xl border border-outline-variant/20 p-4">
+              <p class="text-xs uppercase tracking-widest text-outline mb-3">Demo Image: RP Application Flow</p>
+              <img src="/static/images/rp-application-demo.svg" alt="Random process application flow from face detection to final attendance decision" class="w-full rounded-lg border border-outline-variant/20" />
+              <p class="text-xs text-on-surface-variant mt-3">RP is applied after embedding extraction and before final present/unknown decision.</p>
+            </div>
+            <div class="space-y-3">
+              <div id="rpDocAppliedIn" class="bg-white rounded-lg border border-outline-variant/20 p-4 text-sm text-on-surface-variant"></div>
+              <div id="rpDocFormula" class="bg-white rounded-lg border border-outline-variant/20 p-4 text-sm text-on-surface-variant"></div>
+              <div id="rpDocExample" class="bg-primary text-on-primary rounded-lg p-4 text-sm"></div>
+              <a class="inline-flex items-center gap-2 px-3 py-2 text-xs font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" href="/static/research-rp.html" target="_blank" rel="noopener noreferrer">
+                Open Full RP Document
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="xl:col-span-4 flex flex-col gap-8">
+        <div id="enrollment-section" class="p-6 bg-surface-container-lowest rounded-xl shadow-[0_12px_32px_-4px_rgba(13,26,56,0.06)] border border-outline-variant/10 scroll-mt-24">
+          <h3 class="text-lg font-bold text-primary mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary-container">person_add</span>
+            Direct Enrollment
+          </h3>
+          <form id="registerForm" class="space-y-4">
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-outline uppercase tracking-widest">Full Name</label>
+              <input class="w-full bg-surface-container-low border-0 rounded p-3 text-sm focus:ring-2 focus:ring-primary/20" name="full_name" placeholder="e.g. Dr. Arthur S. Vance" type="text" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-outline uppercase tracking-widest">Institutional ID / Roll</label>
+              <input class="w-full bg-surface-container-low border-0 rounded p-3 text-sm focus:ring-2 focus:ring-primary/20" name="roll_number" placeholder="SM-000-000" type="text" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] font-bold text-outline uppercase tracking-widest">Face Sample Image</label>
+              <input id="enrollFileInput" class="w-full bg-surface-container-low border-0 rounded p-3 text-sm" name="image" type="file" accept="image/*"/>
+            </div>
+
+            <div class="rounded-lg border border-outline-variant/20 bg-white/80 p-3">
+              <p class="text-[10px] font-bold text-outline uppercase tracking-widest mb-2">Live Camera (Enrollment)</p>
+                  <div class="flex items-center justify-between gap-3 text-[11px] mb-2">
+                    <span class="text-on-surface-variant">Detected Faces</span>
+                    <span id="attendanceFaceCount" class="px-2 py-1 rounded bg-surface-container-highest text-primary font-bold">0</span>
+                  </div>
+              <div class="flex items-center justify-between gap-3 text-[11px] mb-2">
+                <span class="text-on-surface-variant">Detected Faces</span>
+                <span id="enrollFaceCount" class="px-2 py-1 rounded bg-surface-container-highest text-primary font-bold">0</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="startEnrollCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Start Camera</button>
+                <button id="toggleEnrollCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Switch Front/Back</button>
+                <button id="captureEnrollPhoto" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Capture Face</button>
+                <button id="stopEnrollCamera" class="px-3 py-2 text-[11px] font-bold rounded bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-all" type="button">Stop</button>
+              </div>
+              <div class="relative mt-3">
+                <video id="enrollVideo" class="w-full rounded-lg border border-outline-variant/20 bg-slate-900/95 hidden" autoplay playsinline muted></video>
+                <canvas id="enrollOverlay" class="absolute inset-0 w-full h-full rounded-lg hidden pointer-events-none"></canvas>
+              </div>
+              <img id="enrollSnapshot" alt="Captured enrollment image" class="mt-3 w-full rounded-lg border border-outline-variant/20 hidden" />
+              <p id="enrollCameraMsg" class="text-[11px] text-on-surface-variant mt-2">Tip: center one face before capture.</p>
+            </div>
+
+            <button class="w-full py-3 bg-surface-container-highest text-primary font-bold text-sm rounded hover:bg-primary hover:text-white transition-all" type="submit">Add to Registry</button>
+          </form>
+          <p id="registerMsg" class="text-xs min-h-[1rem] mt-3 text-on-surface-variant"></p>
+        </div>
+
+        <div class="p-6 bg-primary text-on-primary rounded-xl overflow-hidden relative">
+          <div class="absolute -right-4 -top-4 opacity-10">
+            <span class="material-symbols-outlined text-9xl">science</span>
+          </div>
+          <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined">analytics</span>
+            Random Process Observatory
+          </h3>
+          <div id="randomMeta" class="space-y-2 text-xs relative z-10"></div>
+          <div id="randomParams" class="grid grid-cols-2 gap-2 mt-4 relative z-10"></div>
+          <div id="randomFormula" class="space-y-2 mt-4 relative z-10"></div>
+          <div id="randomExample" class="mt-4 text-[11px] bg-white/10 rounded-lg p-3 leading-relaxed relative z-10"></div>
+        </div>
+
+        <div class="p-6 bg-surface-container rounded-xl">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined">groups</span>
+              Registered Students
+            </h3>
+            <button id="refreshStudents" class="text-xs font-bold text-primary/60 hover:text-primary transition-colors" type="button">Refresh</button>
+          </div>
+          <div id="studentList" class="space-y-3"></div>
+        </div>
+
+        <div id="history-section" class="p-6 bg-surface-container rounded-xl scroll-mt-24">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-primary flex items-center gap-2">
+              <span class="material-symbols-outlined">history</span>
+              Recent Logs
+            </h3>
+            <button id="refreshHistory" class="text-xs font-bold text-primary/60 hover:text-primary transition-colors" type="button">Reload</button>
+          </div>
+          <div id="sessionHistoryList" class="space-y-3"></div>
+        </div>
+
+        <div class="p-6 bg-surface-dim rounded-xl border-l-4 border-primary">
+          <h3 class="text-sm font-extrabold text-primary mb-3 uppercase tracking-widest">Operational Checklist</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3 text-sm text-primary-container">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              <span>Frontal faces visible and well lit</span>
+            </li>
+            <li class="flex items-center gap-3 text-sm text-primary-container">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              <span>No heavy blur or severe occlusion</span>
+            </li>
+            <li class="flex items-center gap-3 text-sm text-primary-container">
+              <span class="material-symbols-outlined text-lg">circle</span>
+              <span class="opacity-60">Use stable camera position for repeated sessions</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-xl border-t border-[#c6c6ce]/15 shadow-[0_-12px_32px_-4px_rgba(13,26,56,0.06)]">
+    <a class="flex flex-col items-center justify-center bg-[#dae2ff] text-[#182442] rounded-lg px-3 py-1.5" href="#dashboard-section">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="text-[10px] font-semibold uppercase tracking-widest">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#2E3A59] px-3 py-1.5" href="#enrollment-section">
+      <span class="material-symbols-outlined">person_add</span>
+      <span class="text-[10px] font-semibold uppercase tracking-widest">Enrollment</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#2E3A59] px-3 py-1.5" href="#research-doc-section">
+      <span class="material-symbols-outlined">science</span>
+      <span class="text-[10px] font-semibold uppercase tracking-widest">Research</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#2E3A59] px-3 py-1.5" href="#history-section">
+      <span class="material-symbols-outlined">history</span>
+      <span class="text-[10px] font-semibold uppercase tracking-widest">History</span>
+    </a>
+  </nav>
+  <div class="h-24 md:h-0"></div>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>
+
+
+          <div id="resultCards" class="md:hidden space-y-3"></div>
